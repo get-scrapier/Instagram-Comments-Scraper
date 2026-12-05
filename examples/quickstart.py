@@ -1,11 +1,14 @@
 """Instagram Comments Scraper: quickstart.
 
     export SCRAPIER_API_KEY=sk_live_...
-    python examples/quickstart.py
+    python examples/quickstart.py [POST_URL]
 """
+import sys
+
 from scrapier_instagram_comments import InstagramComments
 
-post_url = "https://www.instagram.com/p/REPLACE_ME/"
+# Pass your own post URL, or run as-is to try a public National Geographic post.
+post_url = sys.argv[1] if len(sys.argv) > 1 else "https://www.instagram.com/p/Df147tCiAyB/"
 
 client = InstagramComments()  # reads SCRAPIER_API_KEY
 
